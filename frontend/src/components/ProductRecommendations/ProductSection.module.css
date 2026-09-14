@@ -1,0 +1,8 @@
+.section { padding: 18px clamp(16px, 3vw, 32px); }
+.header { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 13px; }
+.title { color: var(--x-text); font: 850 20px/1.2 Arial, sans-serif; }
+.seeAll { color: var(--x-accent); font: 800 12px/1 Arial, sans-serif; text-decoration: none; }
+.seeAll:hover { color: var(--x-accent-hover); }
+.row { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(190px, 220px); gap: 14px; overflow-x: auto; padding: 3px 3px 12px; scroll-snap-type: x proximity; scrollbar-color: rgba(215,232,106,.35) transparent; }
+.row > * { scroll-snap-align: start; min-width: 0; }
+@media (max-width: 480px) { .section { padding-left: 12px; padding-right: 12px; } .row { grid-auto-columns: minmax(164px, 1fr); gap: 10px; } .title { font-size: 17px; } }

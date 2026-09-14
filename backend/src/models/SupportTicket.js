@@ -1,0 +1,3 @@
+const mongoose = require('mongoose');
+const supportTicketSchema = new mongoose.Schema({ customer: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true, index: true }, order: { type: mongoose.Schema.Types.ObjectId, ref: 'Order' }, issueType: { type: String, required: true, trim: true }, description: { type: String, required: true, trim: true, maxlength: 4000 }, priority: { type: String, enum: ['low', 'normal', 'high'], default: 'normal' }, status: { type: String, enum: ['open', 'in_progress', 'resolved', 'closed'], default: 'open' } }, { timestamps: true });
+module.exports = mongoose.model('SupportTicket', supportTicketSchema);

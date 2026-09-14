@@ -1,0 +1,12 @@
+.productWrap { padding: 8px 0 34px; background: var(--x-bg); }
+.productGrid { display: flex; flex-wrap: wrap; gap: 20px; justify-content: flex-start; }
+.productCard { flex: 0 0 calc(25% - 20px); background: white; padding: 15px; border: 1px solid #ddd; border-radius: 8px; }
+@media (max-width: 1024px) { .productCard { flex: 0 0 calc(33.3% - 20px); } }
+@media (max-width: 768px) { .productCard { flex: 0 0 calc(50% - 20px); } }
+.imgContainer img { width: 100%; height: 200px; object-fit: contain; }
+.sectionTitle { padding: 8px clamp(16px, 3vw, 32px); color: var(--x-text); font: 850 24px/1.2 Arial, sans-serif; margin: 0; }
+.info { padding-top: 10px; }
+.price { font-weight: 800; margin: 8px 0 12px 0; }
+.addBtn { background: #ff9900; border: none; padding: 10px 12px; border-radius: 8px; cursor: pointer; font-weight: 900; }
+.addBtn:hover { filter: brightness(1.04); }
+

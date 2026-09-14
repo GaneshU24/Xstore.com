@@ -1,0 +1,14 @@
+.page { display: grid; place-items: center; min-height: 620px; padding: 40px 16px 80px; }
+.card { width: min(100%, 460px); padding: 30px; border: 1px solid var(--x-border); border-radius: var(--x-radius-lg); background: var(--x-surface); box-shadow: var(--x-shadow); }
+.eyebrow { color: var(--x-accent); font: 800 11px/1.2 Arial, sans-serif; letter-spacing: .15em; }
+.card h1 { margin: 12px 0 0; font-size: clamp(30px, 5vw, 42px); line-height: 1; }
+.intro { margin-top: 13px; color: var(--x-text-secondary); line-height: 1.5; }
+.form { display: grid; gap: 15px; margin-top: 25px; }
+.form label { display: grid; gap: 7px; color: var(--x-text-secondary); font: 750 13px/1 Arial, sans-serif; }
+.form input { min-height: 46px; border: 1px solid var(--x-border-strong); border-radius: var(--x-radius-sm); padding: 0 13px; background: var(--x-bg); color: var(--x-text); }
+.form button { min-height: 48px; margin-top: 4px; border: 1px solid var(--x-accent); border-radius: var(--x-radius-sm); background: var(--x-accent); color: #182016; font: 900 13px/1 Arial, sans-serif; cursor: pointer; }
+.form button:disabled { cursor: wait; opacity: .6; }
+.error { margin: 0; padding: 11px; border-radius: var(--x-radius-sm); background: rgba(241,138,130,.1); color: var(--x-error); font-size: 13px; line-height: 1.4; }
+.switch { margin-top: 22px; color: var(--x-muted); font-size: 13px; }
+.switch a { color: var(--x-accent); font-weight: 800; }
+@media (max-width: 480px) { .page { min-height: 540px; padding-top: 26px; } .card { padding: 22px; } }

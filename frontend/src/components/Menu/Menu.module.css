@@ -1,0 +1,124 @@
+.wrap {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  pointer-events: none;
+}
+
+.wrap[data-open='1'] {
+  pointer-events: auto;
+}
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.68);
+  opacity: 0;
+  transition: opacity 220ms ease;
+}
+
+.wrap[data-open='1'] .backdrop {
+  opacity: 1;
+}
+
+.drawer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: min(340px, 88vw);
+  background: var(--x-surface);
+  border-right: 1px solid var(--x-border);
+  transform: translateX(-110%);
+  transition: transform 260ms ease;
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+}
+
+.wrap[data-open='1'] .drawer {
+  transform: translateX(0);
+}
+
+.drawerHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 4px 14px;
+}
+
+.drawerBrand {
+  display: flex;
+  align-items: baseline;
+  gap: 2px;
+  user-select: none;
+}
+
+.drawerBrandX {
+  font-size: 20px;
+  font-weight: 950;
+  color: #ffffff;
+  letter-spacing: 0.2px;
+}
+
+.drawerBrandIn {
+  font-size: 18px;
+  font-weight: 900;
+  color: #ff9900;
+}
+
+.closeBtn {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--x-radius-sm);
+  border: 1px solid var(--x-border);
+  background: var(--x-elevated);
+  color: var(--x-text);
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.links {
+  flex: 1;
+  max-height: calc(100vh - 180px);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 6px;
+  overflow-y: auto;
+  min-height: 0;
+  padding-right: 4px;
+}
+
+.item {
+  text-decoration: none;
+  color: var(--x-text);
+  border: 1px solid var(--x-border);
+  background: var(--x-elevated);
+  border-radius: var(--x-radius-md);
+  padding: 12px 14px;
+  font-weight: 800;
+  transition: transform 160ms ease, background 160ms ease, border-color 160ms ease;
+}
+
+.item:hover {
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.06);
+  border-color: var(--x-accent);
+}
+
+.footer {
+  margin-top: auto;
+  padding: 14px 8px 6px;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 12px;
+}
+
+.footerLine {
+  padding-bottom: 6px;
+}
+
+.footerSub {
+  opacity: 0.95;
+}
+

@@ -1,0 +1,289 @@
+.mainNavbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  min-height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px clamp(12px, 2vw, 24px);
+  gap: 14px;
+  background: rgba(16, 20, 23, .94);
+  border-bottom: 1px solid var(--x-border);
+  backdrop-filter: blur(16px);
+}
+
+.navLeft {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 250px;
+}
+
+.logo {
+  text-decoration: none;
+  font-weight: 950;
+  color: var(--x-text);
+  letter-spacing: 0.2px;
+  font-size: 20px;
+}
+
+.in {
+  color: var(--x-accent);
+  font-weight: 900;
+}
+
+.locationButton {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--x-surface);
+  border: 1px solid var(--x-border);
+  border-radius: var(--x-radius-md);
+  padding: 10px 12px;
+  cursor: pointer;
+  color: var(--x-text);
+  transition: transform 160ms ease, background 160ms ease, border-color 160ms ease;
+}
+
+.locationButton:hover {
+  transform: translateY(-1px);
+  background: rgba(255, 255, 255, 0.06);
+  border-color: var(--x-border-strong);
+}
+
+.pinIcon {
+  width: 34px;
+  height: 34px;
+  border-radius: var(--x-radius-sm);
+  background: rgba(215, 232, 106, .12);
+  color: var(--x-accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.locationText {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.label {
+  font-size: 12px;
+  color: var(--x-muted);
+  font-weight: 700;
+}
+
+.address {
+  font-size: 14px;
+  font-weight: 900;
+  color: var(--x-text);
+}
+
+.updateAction {
+  margin-top: 3px;
+  font-size: 12px;
+  color: var(--x-muted);
+  font-weight: 700;
+}
+
+.navCenter {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  min-width: 0;
+}
+
+.searchBox {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: min(640px, 100%);
+  margin: 0 18px;
+}
+
+.searchInput {
+  width: 100%;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--x-bg);
+  border: 1px solid var(--x-border);
+  color: var(--x-text);
+  padding: 0 16px;
+  outline: none;
+  font-size: 14px;
+  transition: border-color 140ms ease, box-shadow 140ms ease;
+}
+
+
+.searchInput::placeholder {
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.searchInput:focus {
+  border-color: var(--x-accent);
+  box-shadow: 0 0 0 3px rgba(215, 232, 106, .13);
+}
+
+.searchBtn {
+  height: 44px;
+  border-radius: 12px;
+  border: none;
+  background: var(--x-accent);
+  color: #182016;
+  font-weight: 950;
+  font-size: 14px;
+  cursor: pointer;
+  padding: 0 18px;
+  transition: transform 140ms ease, filter 140ms ease;
+}
+
+.searchBtn:hover {
+  filter: brightness(1.04);
+  transform: translateY(-1px);
+}
+
+.searchBtn:active {
+  transform: translateY(0);
+}
+
+.navRight {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  min-width: 0;
+}
+
+.navRightItem {
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 10px;
+  border-radius: var(--x-radius-sm);
+  border: 1px solid var(--x-border);
+  background: var(--x-surface);
+  color: var(--x-text);
+}
+
+.navRightLabel {
+  font-size: 14px;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+
+.cartBtn {
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: var(--x-radius-sm);
+  border: 1px solid var(--x-border);
+  background: var(--x-surface);
+  color: var(--x-text);
+}
+
+.cartCount {
+  min-width: 26px;
+  height: 26px;
+  padding: 0 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: var(--x-accent);
+  color: #182016;
+  font-weight: 950;
+  animation: none;
+}
+
+@keyframes pop {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-2px);
+  }
+}
+
+@media (max-width: 980px) {
+  .navLeft { min-width: 220px; }
+  .navRight { gap: 8px; }
+}
+
+@media (max-width: 780px) {
+  .mainNavbar {
+    height: auto;
+    min-height: 72px;
+    flex-wrap: wrap;
+    padding: 10px;
+  }
+  .navLeft {
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+  .navCenter {
+    order: 3;
+    flex-basis: 100%;
+    min-width: 0;
+  }
+  .searchBox {
+    width: 100%;
+    margin: 0;
+  }
+  .navRight {
+    display: none;
+  }
+  .searchInput {
+    width: 100%;
+  }
+  .locationButton {
+    margin-right: 8px;
+  }
+}
+
+.suggestionsDropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  background: var(--x-elevated);
+  z-index: 9999;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  border-radius: 0 0 12px 12px;
+  list-style: none;
+  padding: 0;
+  margin: 4px 0 0 0;
+  overflow: hidden;
+  border: 1px solid var(--x-border-strong);
+}
+
+.suggestionItem {
+  padding: 12px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.suggestionItem:hover {
+  background-color: var(--x-card);
+}
+
+.suggestName {
+  font-weight: 500;
+  color: var(--x-text);
+}
+
+.suggestCat {
+  font-size: 0.85rem;
+  color: var(--x-muted);
+}
+
+

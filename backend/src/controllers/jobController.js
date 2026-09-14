@@ -1,0 +1,3 @@
+const JobApplication = require('../models/JobApplication');
+async function createApplication(req, res) { try { const { name, email, phone, position, message } = req.body || {}; if (![name, email, phone, position, message].every((value) => typeof value === 'string' && value.trim())) return res.status(400).json({ success: false, message: 'All application fields are required' }); const application = await JobApplication.create({ name: name.trim(), email: email.trim().toLowerCase(), phone: phone.trim(), position: position.trim(), message: message.trim() }); return res.status(201).json({ success: true, application }); } catch (error) { return res.status(400).json({ success: false, message: error.message }); } }
+module.exports = { createApplication };

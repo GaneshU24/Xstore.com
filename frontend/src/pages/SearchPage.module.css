@@ -1,0 +1,10 @@
+.page { width: min(100% - 32px, 1240px); margin: 0 auto; padding: 42px 0 80px; }
+.heading { max-width: 720px; margin-bottom: 30px; }
+.eyebrow { color: var(--x-accent); font: 800 11px/1.2 Arial, sans-serif; letter-spacing: .15em; }
+.heading h1 { margin: 10px 0 0; color: var(--x-text); font-size: clamp(30px, 5vw, 46px); line-height: 1.05; }
+.heading p:last-child { margin-top: 12px; color: var(--x-text-secondary); line-height: 1.5; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 16px; }
+.state { padding: 24px; border: 1px solid var(--x-border); border-radius: var(--x-radius-md); background: var(--x-surface); color: var(--x-text-secondary); line-height: 1.5; }
+.state a { color: var(--x-accent); font-weight: 800; }
+.error { color: var(--x-error); }
+@media (max-width: 480px) { .page { padding-top: 26px; } .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } }
